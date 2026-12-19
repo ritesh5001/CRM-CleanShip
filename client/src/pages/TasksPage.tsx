@@ -33,7 +33,8 @@ export function TasksPage() {
   const isAdmin = role === 'superadmin';
 
   const [params, setParams] = useSearchParams();
-  const [tab, setTab] = useState<TabKey>('open');
+  // Open on every task — starting on "To do" hid completed work and read as missing tasks.
+  const [tab, setTab] = useState<TabKey>('all');
   const [scope, setScope] = useState('all');
   const [assignedTo, setAssignedTo] = useState('');
   const [priority, setPriority] = useState('');
