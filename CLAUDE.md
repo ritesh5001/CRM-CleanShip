@@ -120,10 +120,13 @@ Every tenant-scoped model (Lead, Task, CallLog, FollowUp, Notification, ImportBa
 - **Notification** — `recipient, type, title, message, link, isRead`.
 - **ImportBatch** — `fileName, uploadedBy, totalRows, successCount, errorCount, errors[]`.
 - **Credential** — a shared login for an outside platform (the **Logins** page): `platform, url,
-  username, passwordEnc (select:false), hasPassword, notes, managers[], passwordUpdatedAt, createdBy,
+  username, googleSignIn, passwordSignIn, passwordEnc (select:false), hasPassword, notes, managers[], passwordUpdatedAt, createdBy,
   updatedBy, activity[]`. The password is **AES-256-GCM encrypted** (`utils/secretBox.ts`, key from
   `CREDENTIALS_KEY`, falling back to `JWT_SECRET`) and never returned by list/get — only by the audited
   reveal endpoint. `hasPassword` is kept in step by a pre-save hook (lists can't see `passwordEnc`).
+  `googleSignIn` marks accounts that open with "Sign in with Google"; `passwordSignIn:false` (only
+  allowed with Google on — the pre-save hook forces it back on otherwise) means **Google-only**: no
+  password is stored, the reveal endpoint 400s, and the UI hides every password field and row.
   `managers` are the telecallers responsible for the account. `activity[]` is a capped (50),
   newest-first trail `{ action: created|updated|password_changed|revealed, by, byName, at }`.
 
