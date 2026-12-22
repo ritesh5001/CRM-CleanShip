@@ -9,6 +9,7 @@ import { CallLog } from '../models/CallLog.js';
 import { FollowUp } from '../models/FollowUp.js';
 import { Notification } from '../models/Notification.js';
 import { ImportBatch } from '../models/ImportBatch.js';
+import { Credential } from '../models/Credential.js';
 import type { CreateWorkspaceInput, UpdateWorkspaceInput } from '../validators/workspaceValidators.js';
 
 // GET /workspaces — superadmin sees all; a telecaller sees only their own (for the header badge).
@@ -52,6 +53,7 @@ export const deleteWorkspace = asyncHandler(async (req: Request, res: Response) 
     FollowUp.deleteMany({ workspace: wsId }),
     Notification.deleteMany({ workspace: wsId }),
     ImportBatch.deleteMany({ workspace: wsId }),
+    Credential.deleteMany({ workspace: wsId }),
   ]);
   await workspace.deleteOne();
 

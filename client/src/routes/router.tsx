@@ -12,6 +12,7 @@ import { IntegrationsPage } from '@/pages/IntegrationsPage';
 import { RecentsPage } from '@/pages/RecentsPage';
 import { DeviceTestPage } from '@/pages/DeviceTestPage';
 import { DialerPage } from '@/pages/DialerPage';
+import { CredentialsPage } from '@/pages/CredentialsPage';
 
 /** Redirects the legacy /tasks/:id notification link onto the Tasks page's detail view. */
 function TaskDeepLink() {
@@ -48,6 +49,7 @@ export function AppRoutes() {
         <Route path="/recents" element={<RecentsPage />} />
         <Route path="/dialer" element={<DialerPage />} />
         <Route path="/device-test" element={<DeviceTestPage />} />
+        <Route path="/logins" element={<CredentialsPage />} />
         <Route
           path="/integrations"
           element={

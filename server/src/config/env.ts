@@ -17,6 +17,9 @@ export const env = {
   mongoUri: required('MONGODB_URI', 'mongodb://127.0.0.1:27017/crm_cleanship'),
   jwtSecret: required('JWT_SECRET', 'dev-insecure-secret-change-me'),
   jwtExpiresIn: process.env.JWT_EXPIRES_IN ?? '7d',
+  // Encrypts stored platform passwords (utils/secretBox.ts). Falls back to the JWT
+  // secret; once passwords are stored, changing this makes them unreadable.
+  credentialsKey: process.env.CREDENTIALS_KEY || required('JWT_SECRET', 'dev-insecure-secret-change-me'),
   clientOrigin: process.env.CLIENT_ORIGIN ?? 'http://localhost:5173',
   // Public URL of this service, used by the keep-alive self-ping. Render injects
   // RENDER_EXTERNAL_URL automatically; SELF_URL can override it.

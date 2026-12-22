@@ -188,3 +188,31 @@ export interface Paginated<T> {
   data: T[];
   pagination: Pagination;
 }
+
+/** A shared login for an outside platform. The password itself is fetched separately, on demand. */
+export interface CredentialActivity {
+  action: 'created' | 'updated' | 'password_changed' | 'revealed';
+  by?: string;
+  byName: string;
+  at: string;
+}
+
+export interface Credential {
+  _id: string;
+  platform: string;
+  url: string;
+  username: string;
+  notes: string;
+  /** "Sign in with Google" works for this account. */
+  googleSignIn: boolean;
+  /** A username + password login exists. False only for Google-only accounts. */
+  passwordSignIn: boolean;
+  hasPassword: boolean;
+  managers: Pick<User, '_id' | 'name' | 'email'>[];
+  passwordUpdatedAt?: string;
+  createdBy?: Pick<User, '_id' | 'name'>;
+  updatedBy?: Pick<User, '_id' | 'name'>;
+  activity: CredentialActivity[];
+  createdAt: string;
+  updatedAt: string;
+}

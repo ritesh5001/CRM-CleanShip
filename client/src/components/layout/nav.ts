@@ -9,6 +9,7 @@ import {
   Plug,
   Mic,
   Phone,
+  KeyRound,
   type LucideIcon,
 } from 'lucide-react';
 import { MAX_MOBILE_TABS } from '@/store/ui';
@@ -32,6 +33,7 @@ export const NAV: Record<Role, NavItem[]> = {
     { to: '/dialer', label: 'Dialer', icon: Phone },
     { to: '/recents', label: 'Recents', icon: PhoneCall },
     { to: '/device-test', label: 'Device Test', shortLabel: 'Devices', icon: Mic },
+    { to: '/logins', label: 'Logins', icon: KeyRound },
     { to: '/integrations', label: 'Integrations', shortLabel: 'Setup', icon: Plug },
   ],
   telecaller: [
@@ -42,6 +44,7 @@ export const NAV: Record<Role, NavItem[]> = {
     { to: '/dialer', label: 'Dialer', icon: Phone },
     { to: '/recents', label: 'Recents', icon: PhoneCall },
     { to: '/followups', label: 'Follow-ups', icon: CalendarClock },
+    { to: '/logins', label: 'Logins', icon: KeyRound },
     { to: '/device-test', label: 'Device Test', shortLabel: 'Devices', icon: Mic },
   ],
 };

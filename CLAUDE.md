@@ -119,6 +119,13 @@ Every tenant-scoped model (Lead, Task, CallLog, FollowUp, Notification, ImportBa
 - **FollowUp** — `lead, telecaller, scheduledAt, status(pending|done|missed), notes, callLog`.
 - **Notification** — `recipient, type, title, message, link, isRead`.
 - **ImportBatch** — `fileName, uploadedBy, totalRows, successCount, errorCount, errors[]`.
+- **Credential** — a shared login for an outside platform (the **Logins** page): `platform, url,
+  username, passwordEnc (select:false), hasPassword, notes, managers[], passwordUpdatedAt, createdBy,
+  updatedBy, activity[]`. The password is **AES-256-GCM encrypted** (`utils/secretBox.ts`, key from
+  `CREDENTIALS_KEY`, falling back to `JWT_SECRET`) and never returned by list/get — only by the audited
+  reveal endpoint. `hasPassword` is kept in step by a pre-save hook (lists can't see `passwordEnc`).
+  `managers` are the telecallers responsible for the account. `activity[]` is a capped (50),
+  newest-first trail `{ action: created|updated|password_changed|revealed, by, byName, at }`.
 
 ## API surface (`/api/v1`)
 
@@ -166,6 +173,11 @@ Every tenant-scoped model (Lead, Task, CallLog, FollowUp, Notification, ImportBa
 - **Follow-ups:** `GET /followups?scope=today|upcoming|overdue|all`, `PATCH /followups/:id/done`.
 - **Notifications:** `GET /notifications`, `PATCH /notifications/:id/read`, `PATCH /notifications/read-all`.
 - **Reports:** `GET /reports/overview` (admin), `GET /reports/me` (telecaller).
+- **Logins (Credentials):** `GET /credentials` (`?search=`, `?manager=<userId>|none`; telecaller
+  sees only logins they manage), `POST /credentials` (admin), `PUT /credentials/:id` (admin; a
+  manager may edit details/password but not `managers`; blank `password` keeps it, `clearPassword`
+  removes it), `GET /credentials/:id/password` (returns the plaintext and logs a `revealed` entry),
+  `DELETE /credentials/:id` (admin). Page: `pages/CredentialsPage.tsx` at `/logins`, both roles.
 - **Integrations (superadmin):** `GET /integrations/twilio`, `PUT /integrations/twilio` — Twilio
   calling credentials/toggles (secrets masked on read); `GET /integrations/twilio/numbers` — the
   account's voice-capable numbers, for assigning to telecallers.
@@ -285,7 +297,8 @@ Seeded logins: `admin@cleanship.com / Admin@12345`, `telecaller@cleanship.com / 
 ## Environment (`server/.env`)
 
 `PORT`, `NODE_ENV`, `MONGODB_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `CLIENT_ORIGIN`, and
-`SUPERADMIN_NAME/EMAIL/PASSWORD` (seed). Twilio is **not** configured via env (see Telephony); the
+`SUPERADMIN_NAME/EMAIL/PASSWORD` (seed), and `CREDENTIALS_KEY` (encrypts stored platform passwords;
+defaults to `JWT_SECRET` — set it once and never change it, or every saved password becomes unreadable). Twilio is **not** configured via env (see Telephony); the
 only related var is the optional `PUBLIC_SERVER_URL` webhook fallback. See `server/.env.example`.
 
 ## Telephony (Twilio browser softphone)
