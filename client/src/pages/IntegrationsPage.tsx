@@ -190,7 +190,7 @@ export function IntegrationsPage() {
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-xl font-bold text-slate-800 dark:text-slate-100">Integrations</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-[1.75rem]">Integrations</h1>
         <p className="text-sm text-slate-500 dark:text-slate-400">
           Connect third-party services. Credentials are stored securely and never shown again.
         </p>

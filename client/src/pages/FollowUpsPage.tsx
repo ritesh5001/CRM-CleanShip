@@ -43,7 +43,7 @@ export function FollowUpsPage() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-xl font-bold text-slate-800 dark:text-slate-100">Follow-ups</h1>
+      <h1 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-[1.75rem]">Follow-ups</h1>
 
       <div className="flex flex-wrap gap-2">
         {SCOPES.map((s) => (

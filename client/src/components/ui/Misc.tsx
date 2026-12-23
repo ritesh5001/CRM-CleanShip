@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 
 export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
-    <div className={`rounded-xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900 ${className}`}>
+    <div className={`glass rounded-2xl ${className}`}>
       {children}
     </div>
   );
@@ -21,7 +21,7 @@ export function Badge({ children, className = '' }: { children: ReactNode; class
 export function Spinner() {
   return (
     <div className="flex items-center justify-center p-8">
-      <span className="h-6 w-6 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" />
+      <span className="h-6 w-6 animate-spin rounded-full border-2 border-slate-300 border-t-brand-600 dark:border-white/15 dark:border-t-white" />
     </div>
   );
 }
@@ -47,21 +47,19 @@ export function StatCard({
   icon?: ReactNode;
 }) {
   return (
-    <Card className="h-full p-3 sm:p-4">
-      <div className="flex items-start justify-between gap-2">
-        <div className="min-w-0">
-          <p className="truncate text-[11px] font-medium uppercase tracking-wide text-slate-400 dark:text-slate-500 sm:text-xs">
-            {label}
-          </p>
-          <p className="mt-1 text-xl font-bold text-slate-800 dark:text-slate-100 sm:text-2xl">{value}</p>
-          {sub && <p className="mt-0.5 truncate text-xs text-slate-400 dark:text-slate-500">{sub}</p>}
-        </div>
+    <Card className="h-full p-3.5 sm:p-4">
+      <div className="flex items-center gap-2">
         {icon && (
-          <div className="shrink-0 rounded-lg bg-brand-50 p-2 text-brand-600 dark:bg-brand-500/15 dark:text-brand-400">
+          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/80 text-slate-600 shadow-pill dark:bg-white/10 dark:text-slate-200 dark:shadow-none [&>svg]:h-3.5 [&>svg]:w-3.5">
             {icon}
           </div>
         )}
+        <p className="min-w-0 truncate text-xs font-medium text-slate-500 dark:text-slate-400">{label}</p>
       </div>
+      <p className="mt-2.5 text-2xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-[1.7rem]">
+        {value}
+      </p>
+      {sub && <p className="mt-0.5 truncate text-xs text-slate-400 dark:text-slate-500">{sub}</p>}
     </Card>
   );
 }
@@ -87,11 +85,11 @@ export function Toggle({
       disabled={disabled}
       onClick={() => onChange(!checked)}
       className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
-        checked ? 'bg-brand-600' : 'bg-slate-300 dark:bg-slate-600'
+        checked ? 'bg-brand-600' : 'bg-slate-900/15 dark:bg-white/15'
       }`}
     >
       <span
-        className={`inline-block h-5 w-5 transform rounded-full bg-white shadow transition-transform ${
+        className={`inline-block h-5 w-5 transform rounded-full bg-white shadow-pill transition-transform dark:bg-slate-900 ${
           checked ? 'translate-x-5' : 'translate-x-0.5'
         }`}
       />

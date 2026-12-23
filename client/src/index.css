@@ -14,8 +14,78 @@ html {
   text-size-adjust: 100%;
 }
 
+/* ---------------------------------------------------------------------------
+ * Liquid-glass theme tokens
+ *
+ * `brand` (tailwind.config.js) reads these channels, so the whole primary
+ * colour flips with the theme: near-black ink + lavender tints in light mode,
+ * white ink + lavender tints in dark mode.
+ * ------------------------------------------------------------------------- */
+:root {
+  --brand-50: 238 236 248;
+  --brand-100: 226 223 243;
+  --brand-200: 206 202 230;
+  --brand-300: 150 146 182;
+  --brand-400: 96 94 122;
+  --brand-500: 46 46 60;
+  --brand-600: 22 22 29;
+  --brand-700: 6 6 10;
+  --brand-800: 4 4 8;
+  --brand-900: 2 2 4;
+
+  /* Glass surfaces */
+  --glass: rgb(255 255 255 / 0.62);
+  --glass-strong: rgb(255 255 255 / 0.82);
+  --glass-soft: rgb(255 255 255 / 0.42);
+  --glass-tint: rgb(24 24 60 / 0.045);
+  --glass-tint-strong: rgb(24 24 60 / 0.075);
+  --glass-edge: rgb(255 255 255 / 0.85);
+  --hairline: rgb(24 24 60 / 0.08);
+  --hairline-strong: rgb(24 24 60 / 0.14);
+  --glass-shadow: inset 0 1px 0 rgb(255 255 255 / 0.75), 0 1px 2px rgb(20 20 50 / 0.04),
+    0 12px 32px -16px rgb(20 20 50 / 0.16);
+  --glass-shadow-lg: inset 0 1px 0 rgb(255 255 255 / 0.85), 0 2px 6px rgb(20 20 50 / 0.06),
+    0 32px 64px -24px rgb(20 20 50 / 0.32);
+}
+
+.dark {
+  --brand-50: 44 42 64;
+  --brand-100: 58 55 84;
+  --brand-200: 84 80 118;
+  --brand-300: 206 202 255;
+  --brand-400: 186 182 245;
+  --brand-500: 196 192 255;
+  --brand-600: 244 244 250;
+  --brand-700: 255 255 255;
+  --brand-800: 255 255 255;
+  --brand-900: 255 255 255;
+
+  --glass: rgb(30 29 44 / 0.58);
+  --glass-strong: rgb(30 29 44 / 0.86);
+  --glass-soft: rgb(255 255 255 / 0.04);
+  --glass-tint: rgb(255 255 255 / 0.05);
+  --glass-tint-strong: rgb(255 255 255 / 0.09);
+  --glass-edge: rgb(255 255 255 / 0.1);
+  --hairline: rgb(255 255 255 / 0.08);
+  --hairline-strong: rgb(255 255 255 / 0.14);
+  --glass-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 1px 2px rgb(0 0 0 / 0.2),
+    0 16px 40px -20px rgb(0 0 0 / 0.6);
+  --glass-shadow-lg: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 2px 6px rgb(0 0 0 / 0.3),
+    0 36px 72px -24px rgb(0 0 0 / 0.75);
+}
+
 body {
-  @apply bg-slate-100 text-slate-800 antialiased;
+  @apply text-slate-800 antialiased;
+  font-feature-settings: 'cv11', 'ss01';
+  /* Pastel mesh backdrop: the colour every glass surface picks up. Fixed, so it
+     doesn't repaint while the content scrolls. */
+  background-color: #eef0f8;
+  background-image: radial-gradient(42rem 30rem at 50% -8%, rgb(255 214 186 / 0.85), transparent 70%),
+    radial-gradient(36rem 30rem at 100% 18%, rgb(250 196 226 / 0.75), transparent 70%),
+    radial-gradient(40rem 34rem at -6% 40%, rgb(214 208 255 / 0.85), transparent 70%),
+    radial-gradient(44rem 30rem at 30% 110%, rgb(198 226 255 / 0.85), transparent 70%),
+    radial-gradient(30rem 24rem at 100% 100%, rgb(255 222 240 / 0.7), transparent 70%);
+  background-attachment: fixed;
   /* Nothing in the app is meant to scroll sideways at the page level — any
      overflow is a bug, and clipping it here keeps a stray wide cell from
      letting the whole layout slide around under a thumb. */
@@ -25,7 +95,12 @@ body {
 }
 
 .dark body {
-  @apply bg-slate-950 text-slate-100;
+  @apply text-slate-100;
+  background-color: #0c0b14;
+  background-image: radial-gradient(42rem 30rem at 50% -10%, rgb(120 72 160 / 0.35), transparent 70%),
+    radial-gradient(36rem 30rem at 100% 20%, rgb(170 70 130 / 0.22), transparent 70%),
+    radial-gradient(40rem 34rem at -6% 40%, rgb(80 76 200 / 0.3), transparent 70%),
+    radial-gradient(44rem 30rem at 30% 110%, rgb(40 100 170 / 0.28), transparent 70%);
 }
 
 /* Let the browser theme native form controls, scrollbars & date pickers. */
@@ -33,10 +108,18 @@ body {
   color-scheme: dark;
 }
 
-/* Smoothly ease surfaces between light & dark. */
-body,
-.dark body {
-  transition: background-color 0.2s ease, color 0.2s ease;
+h1,
+h2 {
+  letter-spacing: -0.02em;
+}
+
+/* Quiet, rounded scrollbars that sit on glass instead of a grey gutter. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(24 24 60 / 0.18) transparent;
+}
+.dark * {
+  scrollbar-color: rgb(255 255 255 / 0.16) transparent;
 }
 
 /* ---------------------------------------------------------------------------
@@ -95,6 +178,149 @@ body,
   }
   /* Page bottom padding that clears the mobile tab bar + the home indicator. */
   .pb-navbar {
-    padding-bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
   }
+}
+
+/* ---------------------------------------------------------------------------
+ * Glass utilities (use these in new code)
+ * ------------------------------------------------------------------------- */
+@layer components {
+  .glass {
+    background-color: var(--glass);
+    border: 1px solid var(--glass-edge);
+    box-shadow: var(--glass-shadow);
+  }
+  /* Floating chrome: sidebar, top bar, dock, popovers, dialogs. */
+  .glass-float {
+    background-color: var(--glass-strong);
+    border: 1px solid var(--glass-edge);
+    box-shadow: var(--glass-shadow-lg);
+    -webkit-backdrop-filter: blur(24px) saturate(1.7);
+    backdrop-filter: blur(24px) saturate(1.7);
+  }
+  /* Dialogs & sheets sit over a dimmed page, so they need more body. */
+  .glass-dialog {
+    background-color: rgb(255 255 255 / 0.94);
+  }
+  .dark .glass-dialog {
+    background-color: rgb(28 27 41 / 0.94);
+  }
+  /* Segmented control track (tabs) and its selected pill. */
+  .seg {
+    @apply inline-flex items-center gap-1 rounded-full p-1;
+    background-color: var(--glass-tint);
+  }
+  .seg-item {
+    @apply rounded-full px-3 py-1.5 text-sm font-medium text-slate-500 transition-colors hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-100;
+  }
+  .seg-item-active {
+    @apply bg-white text-slate-900 shadow-pill dark:bg-white/15 dark:text-white;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Glass theme layer
+ *
+ * The pages were written against a flat white/slate palette. Rather than fork
+ * every page, these rules re-map those surfaces onto the glass tokens above, so
+ * every screen (and anything added later with the same classes) gets the same
+ * treatment. They sit after `@tailwind utilities` so they win at equal
+ * specificity. Fully-rounded elements (toggle knobs, avatars, dots) are left
+ * solid on purpose.
+ * ------------------------------------------------------------------------- */
+
+/* Panels & cards */
+.bg-white:not(.rounded-full),
+.dark .dark\:bg-slate-900:not(.rounded-full) {
+  background-color: var(--glass);
+}
+.dark .dark\:bg-slate-950 {
+  background-color: transparent;
+}
+.dark .dark\:bg-slate-800:not(.rounded-full) {
+  background-color: var(--glass-tint-strong);
+}
+.dark .bg-white:not(.rounded-full) {
+  background-color: var(--glass);
+}
+
+/* Bordered cards get the glass edge + soft lift. */
+.border.bg-white.rounded-xl,
+.border.bg-white.rounded-2xl,
+.border.bg-white.rounded-3xl {
+  border-color: var(--glass-edge);
+  box-shadow: var(--glass-shadow);
+}
+
+/* Floating things (menus, popovers, toasts): frosted and more opaque. */
+.bg-white.shadow-lg,
+.bg-white.shadow-xl,
+.bg-white.shadow-2xl,
+.bg-white.shadow-md {
+  background-color: var(--glass-strong);
+  border-color: var(--glass-edge);
+  box-shadow: var(--glass-shadow-lg);
+  -webkit-backdrop-filter: blur(24px) saturate(1.7);
+  backdrop-filter: blur(24px) saturate(1.7);
+}
+
+.dark .bg-white.shadow-lg,
+.dark .bg-white.shadow-xl,
+.dark .bg-white.shadow-2xl,
+.dark .bg-white.shadow-md {
+  background-color: var(--glass-strong);
+}
+
+/* Subtle fills (table headers, hovers, inset areas) become tints of the glass. */
+.bg-slate-50,
+.hover\:bg-slate-50:hover {
+  background-color: var(--glass-soft);
+}
+.bg-slate-100,
+.hover\:bg-slate-100:hover {
+  background-color: var(--glass-tint);
+}
+.dark .dark\:bg-slate-800\/50,
+.dark .dark\:bg-slate-900\/50,
+.dark .dark\:hover\:bg-slate-800:hover,
+.dark .dark\:hover\:bg-slate-800\/50:hover {
+  background-color: var(--glass-tint);
+}
+
+/* Hairlines: neutral, low-contrast lines instead of slate rules. */
+.border-slate-100,
+.border-slate-200,
+.divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+.divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--hairline);
+}
+.border-slate-300 {
+  border-color: var(--hairline-strong);
+}
+.dark .dark\:border-slate-700,
+.dark .dark\:border-slate-800,
+.dark .dark\:divide-slate-700 > :not([hidden]) ~ :not([hidden]),
+.dark .dark\:divide-slate-800 > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--hairline);
+}
+.dark .dark\:border-slate-600 {
+  border-color: var(--hairline-strong);
+}
+
+/* Primary (ink) fills: white text in light mode, dark text on white ink in dark. */
+.dark .bg-brand-600,
+.dark .bg-brand-700,
+.dark .hover\:bg-brand-700:hover {
+  color: rgb(14 14 20);
+}
+
+/* Native selects on glass keep a readable dropdown list. */
+select option {
+  background-color: #fff;
+  color: #16161d;
+}
+.dark select option {
+  background-color: #1c1b29;
+  color: #f4f4f8;
 }

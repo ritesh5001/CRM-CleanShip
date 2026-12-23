@@ -69,7 +69,7 @@ export function DialerPage() {
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="flex items-center gap-2 text-xl font-bold text-slate-800 dark:text-slate-100">
+        <h1 className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-[1.75rem]">
           <Phone size={20} /> Dialer
         </h1>
         <p className="mt-0.5 hidden text-sm text-slate-500 dark:text-slate-400 sm:block">

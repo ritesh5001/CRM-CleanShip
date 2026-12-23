@@ -259,7 +259,7 @@ export function CredentialsPage() {
     <div className="space-y-3">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-slate-800 dark:text-slate-100">Logins</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-[1.75rem]">Logins</h1>
           <p className="hidden text-sm text-slate-500 dark:text-slate-400 sm:block">
             {isAdmin
               ? 'Every platform account the team uses, who manages it, and who has viewed the password.'

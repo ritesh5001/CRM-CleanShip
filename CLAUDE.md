@@ -227,6 +227,30 @@ errors → `{ success: false, message, details? }` via the central `errorHandler
   that already includes the country code without '+' (e.g. `14102927721`) isn't double-prefixed.
 - `@/` is aliased to `client/src/`.
 
+### Look & feel: liquid glass theme
+
+The UI is a "liquid glass" design: pastel mesh backdrop (fixed on `body`), frosted translucent
+panels with a white hairline edge, large radii, ink-black pill buttons, Inter. It is driven from
+three places — change those, not individual pages:
+
+- **`tailwind.config.js`** — `brand` is an **ink scale read from CSS variables** (`--brand-50…900`),
+  not a blue: near-black ink + lavender tints in light mode, inverted to white ink in dark mode.
+  So `bg-brand-600` means "primary" in both themes. Radii (`lg`/`xl`/`2xl`) are rounder than
+  Tailwind's defaults; `shadow-glass`/`shadow-pill` are the lift shadows.
+- **`index.css`** — tokens (`--glass`, `--glass-strong`, `--hairline`…), component classes
+  (`.glass` card, `.glass-float` for floating chrome with backdrop blur, `.glass-dialog`,
+  `.seg`/`.seg-item`/`.seg-item-active` segmented tabs), and a **theme layer** that re-maps the
+  flat classes pages were written with (`bg-white`, `dark:bg-slate-900/800`, `bg-slate-50/100`,
+  `border-slate-200`, `divide-slate-*`) onto glass tokens. `rounded-full` elements (toggle
+  knobs, avatars, dots) are deliberately excluded and stay solid. In dark mode, `bg-brand-600`
+  gets dark text because the ink is white there.
+- **`components/ui/*` + `components/layout/AppLayout.tsx`** — pill `Button`s, frosted `Field`s,
+  `Card` = `.glass`, floating glass sidebar/top bar, and on phones a floating pill dock (the
+  `pb-navbar` padding and `CallBar`'s bottom offset are sized to clear it).
+
+New code: prefer `Card`/`.glass`/`.glass-float` over hand-rolled `bg-white border` panels, and
+keep backdrop blur to floating chrome (blur on every list card is slow on phones).
+
 ## Mobile (the app is used on phones)
 
 Every screen and every action has to work one-handed on a ~390px phone. The rule

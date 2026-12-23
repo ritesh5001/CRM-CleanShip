@@ -37,7 +37,7 @@ export function RecentsPage() {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h1 className="flex items-center gap-2 text-xl font-bold text-slate-800 dark:text-slate-100">
+        <h1 className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-[1.75rem]">
           <PhoneCall size={20} /> Recents
         </h1>
         {totalPages > 1 && (

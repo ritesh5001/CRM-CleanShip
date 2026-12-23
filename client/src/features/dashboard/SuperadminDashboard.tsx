@@ -17,7 +17,8 @@ import { Card, Spinner, StatCard } from '@/components/ui/Misc';
 import { LEAD_STATUS_LABELS } from '@/lib/constants';
 import type { LeadStatus } from '@/types';
 
-const PIE_COLORS = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#64748b', '#16a34a', '#1f2937'];
+// Pastel set that reads on the glass backdrop; ink first for the biggest slice.
+const PIE_COLORS = ['#a5a1f7', '#f5a3c7', '#fbc58f', '#8fd3c1', '#93c2f5', '#d6b4f5', '#f7d08a', '#2a2a35'];
 
 export function SuperadminDashboard() {
   const { data, isLoading } = useOverview();
@@ -31,7 +32,7 @@ export function SuperadminDashboard() {
 
   return (
     <div className="space-y-5">
-      <h1 className="text-xl font-bold text-slate-800 dark:text-slate-100">Dashboard</h1>
+      <h1 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-[1.75rem]">Dashboard</h1>
 
       <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-5">
         <StatCard
@@ -101,7 +102,7 @@ export function SuperadminDashboard() {
                 <XAxis dataKey="name" fontSize={11} />
                 <YAxis fontSize={11} allowDecimals={false} />
                 <Tooltip />
-                <Bar dataKey="calls" fill="#3b82f6" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="calls" fill="#1f1f28" radius={[8, 8, 8, 8]} maxBarSize={36} />
               </BarChart>
             </ResponsiveContainer>
           )}

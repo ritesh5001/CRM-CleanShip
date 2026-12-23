@@ -1,12 +1,13 @@
 import { forwardRef } from 'react';
 import type { InputHTMLAttributes, SelectHTMLAttributes, TextareaHTMLAttributes, ReactNode } from 'react';
 
+// Frosted inputs: translucent fill, white hairline, a soft ink ring on focus.
 const base =
-  'w-full min-h-11 rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100 disabled:bg-slate-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:ring-brand-900/40 dark:disabled:bg-slate-900 md:min-h-0';
+  'w-full min-h-11 rounded-xl border border-slate-900/10 bg-white/70 px-3.5 py-2 text-sm text-slate-800 shadow-[inset_0_1px_2px_rgb(20_20_50/0.06)] outline-none transition placeholder:text-slate-400 focus:border-brand-300 focus:bg-white/90 focus:ring-4 focus:ring-brand-100/70 disabled:opacity-60 dark:border-white/10 dark:bg-white/5 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-brand-400/50 dark:focus:bg-white/10 dark:focus:ring-brand-500/15 md:min-h-0';
 
 export function Label({ children, htmlFor }: { children: ReactNode; htmlFor?: string }) {
   return (
-    <label htmlFor={htmlFor} className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-300">
+    <label htmlFor={htmlFor} className="mb-1.5 block text-xs font-medium text-slate-500 dark:text-slate-400">
       {children}
     </label>
   );
@@ -35,7 +36,7 @@ export function Select(props: SelectHTMLAttributes<HTMLSelectElement>) {
   return (
     <select
       {...props}
-      className={`${base} truncate bg-white pr-8 dark:bg-slate-800 ${props.className ?? ''}`}
+      className={`${base} truncate pr-8 ${props.className ?? ''}`}
     />
   );
 }

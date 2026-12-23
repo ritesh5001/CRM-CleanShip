@@ -51,7 +51,7 @@ export function TelecallersPage() {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-xl font-bold text-slate-800 dark:text-slate-100">Users</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-[1.75rem]">Users</h1>
         <Button
           onClick={() => {
             setEditing(null);

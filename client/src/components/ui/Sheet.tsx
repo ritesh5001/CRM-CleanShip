@@ -44,22 +44,22 @@ export function Sheet({ open, onClose, title, children, footer }: Props) {
       <button
         aria-label="Close"
         onClick={onClose}
-        className="absolute inset-0 bg-black/40 backdrop-blur-[1px]"
+        className="absolute inset-0 bg-slate-900/25 backdrop-blur-[2px] dark:bg-black/50"
       />
-      <div className="relative flex max-h-[85vh] w-full flex-col rounded-t-2xl border-t border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900">
+      <div className="relative flex max-h-[85vh] w-full flex-col rounded-t-3xl glass-float glass-dialog">
         {/* Drag handle — the affordance people expect on a sheet. */}
         <button
           onClick={onClose}
           aria-label="Close"
-          className="mx-auto mt-2 h-1.5 w-10 shrink-0 rounded-full bg-slate-300 dark:bg-slate-600"
+          className="mx-auto mt-2 h-1.5 w-10 shrink-0 rounded-full bg-slate-900/15 dark:bg-white/20"
         />
         {title && (
           <div className="flex shrink-0 items-center justify-between px-4 pb-2 pt-3">
-            <h3 className="text-base font-semibold text-slate-800 dark:text-slate-100">{title}</h3>
+            <h3 className="text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-100">{title}</h3>
             <button
               onClick={onClose}
               aria-label="Close"
-              className="tap -mr-2 flex items-center justify-center rounded-lg p-2 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+              className="tap -mr-2 flex items-center justify-center rounded-full p-2 text-slate-400 hover:bg-slate-900/5 dark:hover:bg-white/10"
             >
               <X size={20} />
             </button>

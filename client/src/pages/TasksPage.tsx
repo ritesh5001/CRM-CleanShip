@@ -149,7 +149,7 @@ export function TasksPage() {
   return (
     <div className="space-y-3">
       <div>
-        <h1 className="text-xl font-bold text-slate-800 dark:text-slate-100">{isAdmin ? 'Tasks' : 'My Tasks'}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-[1.75rem]">{isAdmin ? 'Tasks' : 'My Tasks'}</h1>
         <p className="hidden text-sm text-slate-500 dark:text-slate-400 sm:block">
           {isAdmin
             ? 'Assign work to your users and see exactly when it got done.'

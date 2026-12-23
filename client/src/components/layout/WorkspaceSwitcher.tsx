@@ -104,7 +104,7 @@ export function WorkspaceSwitcher() {
   // Telecallers see a static badge — they can't switch or manage workspaces.
   if (!isAdmin) {
     return (
-      <div className="flex items-center gap-2 rounded-lg bg-slate-100 px-3 py-1.5 text-sm font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+      <div className="flex items-center gap-2 rounded-full bg-white/70 px-3.5 py-2 text-sm font-medium text-slate-700 shadow-pill dark:bg-white/10 dark:text-slate-200 dark:shadow-none">
         <Building2 size={16} className="text-brand-600 dark:text-brand-400" />
         <span className="max-w-[10rem] truncate">{label}</span>
       </div>
@@ -116,7 +116,7 @@ export function WorkspaceSwitcher() {
       <div className="relative" ref={menuRef}>
         <button
           onClick={() => setOpen((o) => !o)}
-          className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+          className="flex items-center gap-2 rounded-full bg-white/70 py-2 pl-3 pr-3 text-sm font-medium text-slate-800 shadow-pill transition-colors hover:bg-white dark:bg-white/10 dark:text-slate-100 dark:shadow-none dark:hover:bg-white/15"
         >
           <Building2 size={16} className="text-brand-600 dark:text-brand-400" />
           <span className="max-w-[10rem] truncate">{label}</span>
@@ -124,27 +124,27 @@ export function WorkspaceSwitcher() {
         </button>
 
         {open && (
-          <div className="absolute left-0 z-40 mt-1 w-64 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-lg dark:border-slate-700 dark:bg-slate-900">
-            <div className="max-h-64 overflow-y-auto py-1">
+          <div className="absolute left-0 z-40 mt-2 w-64 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg dark:border-slate-700 dark:bg-slate-900">
+            <div className="max-h-64 overflow-y-auto p-1.5">
               {workspaces.map((w) => (
                 <button
                   key={w._id}
                   onClick={() => switchTo(w._id)}
-                  className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-sm text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
+                  className="flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-sm text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
                 >
                   <span className="truncate">{w.name}</span>
                   {w._id === activeId && <Check size={15} className="shrink-0 text-brand-600 dark:text-brand-400" />}
                 </button>
               ))}
             </div>
-            <div className="border-t border-slate-200 py-1 dark:border-slate-700">
+            <div className="border-t border-slate-200 p-1.5 dark:border-slate-700">
               <button
                 onClick={() => {
                   setName('');
                   setModal('create');
                   setOpen(false);
                 }}
-                className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+                className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
               >
                 <Plus size={15} /> Create workspace
               </button>
@@ -155,7 +155,7 @@ export function WorkspaceSwitcher() {
                     setModal('rename');
                     setOpen(false);
                   }}
-                  className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+                  className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
                 >
                   <Pencil size={15} /> Rename current
                 </button>
@@ -167,7 +167,7 @@ export function WorkspaceSwitcher() {
                     setModal('delete');
                     setOpen(false);
                   }}
-                  className="flex w-full items-center gap-2 px-3 py-2 text-left text-sm text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-500/10"
+                  className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-500/10"
                 >
                   <Trash2 size={15} /> Delete current
                 </button>

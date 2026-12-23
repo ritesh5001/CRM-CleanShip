@@ -63,7 +63,7 @@ export function CallBar() {
   return (
     // On a phone the bar floats just above the tab bar (and the home
     // indicator) rather than burying it — the user can still navigate mid-call.
-    <div className="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom,0px))] z-50 flex flex-col items-center gap-2 px-3 pb-2 md:bottom-4 md:pb-0">
+    <div className="fixed inset-x-0 bottom-[calc(4.5rem+env(safe-area-inset-bottom,0px))] z-50 flex flex-col items-center gap-2 px-3 pb-2 md:bottom-4 md:pb-0">
       {keypadOpen && (
         <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-3 shadow-2xl dark:border-slate-700 dark:bg-slate-900">
           <div className="mb-2 flex h-6 items-center justify-between">

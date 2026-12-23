@@ -27,25 +27,25 @@ export function Modal({ open, onClose, title, children, footer, size = 'md' }: P
 
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-0 sm:items-center sm:p-4">
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/25 p-0 backdrop-blur-[2px] dark:bg-black/50 sm:items-center sm:p-4">
       {/* Backdrop click-to-dismiss, behind the panel. */}
       <button aria-label="Close" onClick={onClose} className="absolute inset-0 cursor-default" />
       <div
-        className={`relative flex max-h-[92dvh] w-full ${sizes[size]} flex-col rounded-t-2xl bg-white shadow-xl dark:bg-slate-900 sm:max-h-[92vh] sm:rounded-2xl`}
+        className={`relative flex max-h-[92dvh] w-full ${sizes[size]} flex-col rounded-t-3xl glass-float glass-dialog sm:max-h-[92vh] sm:rounded-3xl`}
       >
-        <div className="flex shrink-0 items-center justify-between border-b border-slate-200 px-4 py-3 dark:border-slate-700 sm:px-5 sm:py-3.5">
-          <h3 className="min-w-0 truncate pr-2 font-semibold text-slate-800 dark:text-slate-100">{title}</h3>
+        <div className="flex shrink-0 items-center justify-between px-5 pb-2 pt-4 sm:px-6 sm:pt-5">
+          <h3 className="min-w-0 truncate pr-2 text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-100">{title}</h3>
           <button
             onClick={onClose}
             aria-label="Close"
-            className="tap -mr-1 flex shrink-0 items-center justify-center rounded-lg p-2 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="tap -mr-1 flex shrink-0 items-center justify-center rounded-full p-2 text-slate-400 hover:bg-slate-900/5 hover:text-slate-700 dark:hover:bg-white/10 dark:hover:text-slate-200"
           >
             <X size={20} />
           </button>
         </div>
-        <div className="overscroll-none-y flex-1 overflow-y-auto px-4 py-4 sm:px-5">{children}</div>
+        <div className="overscroll-none-y flex-1 overflow-y-auto px-5 py-4 sm:px-6">{children}</div>
         {footer ? (
-          <div className="shrink-0 border-t border-slate-200 px-4 pb-safe pt-3 dark:border-slate-700 sm:px-5">
+          <div className="shrink-0 border-t border-slate-200 px-5 pb-safe pt-3 dark:border-slate-700 sm:px-6">
             <div className="pb-3">{footer}</div>
           </div>
         ) : (

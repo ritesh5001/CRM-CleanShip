@@ -19,7 +19,8 @@ export default function App() {
         position="top-right"
         toastOptions={{
           duration: 3000,
-          className: theme === 'dark' ? '!bg-slate-800 !text-slate-100' : '',
+          className: `glass-float !rounded-full !px-4 !text-sm ${theme === 'dark' ? '!text-slate-100' : '!text-slate-800'}`,
+          style: { background: 'var(--glass-strong)' },
         }}
       />
     </BrowserRouter>

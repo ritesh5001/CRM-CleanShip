@@ -14,7 +14,7 @@ export function TelecallerDashboard() {
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-xl font-bold text-slate-800 dark:text-slate-100">Hi, {user?.name} 👋</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-900 dark:text-white sm:text-[1.75rem]">Hi, {user?.name} 👋</h1>
         <p className="text-sm text-slate-500 dark:text-slate-400">Here's your work for today.</p>
       </div>
 
